@@ -28,7 +28,7 @@ New API versions for routes should only be made when there is a change to the ha
 
 # Versioning the API Documentation
 
-API documentation is served through Echo-Swagger, an Echo middleware which runs alongside the API. Echo-Swagger leverages [Swag](https://github.com/swaggo/swag) and of course [Swagger](https://github.com/swagger-api).
+API documentation is served through Echo-Swagger, an Echo middleware which runs alongside the service API. Echo-Swagger leverages [Swag](https://github.com/swaggo/swag) and of course [Swagger](https://github.com/swagger-api).
 
 API documentation is generated from code annotations using the command `swag init` from the root of the project. If you are running the application with air hot-reload, the server will automatically restart to serve the new documentation at the swagger endpoint.
 
