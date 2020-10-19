@@ -64,3 +64,5 @@ func main() {
 }
 ```
 ![](https://user-images.githubusercontent.com/8943871/36250587-40834072-1279-11e8-8bb7-02a2e2fdd7a7.png)
+
+**More examples of annotation for general api info and api operation here:** [Declarative Comments Format](https://github.com/swaggo/swag#general-api-info)
