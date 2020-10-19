@@ -24,6 +24,8 @@ Read more about Grouping in the Echo docs:
 
 In short, route handlers are grouped under a specific URL reflecting their version.
 
+New API versions for routes should only be made when there is a change to the handler that may break functionality for applications consuming the API that are expecting and dependent on a specific response format (i.e. all of them).
+
 # Versioning the API Documentation
 
 API documentation is served through Echo-Swagger, an Echo middleware which runs alongside the API. Echo-Swagger leverages [Swag](https://github.com/swaggo/swag) and of course [Swagger](https://github.com/swagger-api).
