@@ -22,6 +22,8 @@ Read more about Grouping in the Echo docs:
 
 [Echo - Routing](https://echo.labstack.com/guide/routing)
 
+In short, route handlers are grouped under a specific URL reflecting their version.
+
 # Versioning the API Documentation
 
 API documentation is served through Echo-Swagger, an Echo middleware which runs alongside the API. Echo-Swagger leverages [Swag](https://github.com/swaggo/swag) and of course [Swagger](https://github.com/swagger-api).
