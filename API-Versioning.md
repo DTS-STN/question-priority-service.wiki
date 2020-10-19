@@ -22,7 +22,7 @@ Read more about Grouping in the Echo docs:
 
 [Echo - Routing+Grouping](https://echo.labstack.com/guide/routing)
 
-In short, route handlers are grouped under a specific URL reflecting their version.
+In short, route handlers are grouped under a base URL reflecting their version.
 
 New API versions for routes should only be made when there is a change to the handler that may break functionality for applications consuming the API that are expecting and dependent on a specific response format (i.e. all of them).
 
