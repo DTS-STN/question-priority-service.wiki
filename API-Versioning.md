@@ -4,9 +4,9 @@ There are two aspects to API versioning in this service.
 
 To ensure that consumers of the API know what version they are requesting, we use URL versioning. For example:
 
-qps.ca/v1/prioritize
+qps.ca/v1/someendpoint
 
-qps.ca/v2/prioritize
+qps.ca/v2/someendpoint
 
 This can also be done with custom headers or query string parameters but URL versioning is clean, simple and straightforward for developers and non-developers consuming the API. You can read more about different approaches in this small article here:
 
