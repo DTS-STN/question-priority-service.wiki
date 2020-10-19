@@ -20,7 +20,7 @@ We achieve versioning in the URL by using the grouping feature of the Echo frame
 
 Read more about Grouping in the Echo docs:
 
-[Echo - Routing](https://echo.labstack.com/guide/routing)
+[Echo - Routing+Grouping](https://echo.labstack.com/guide/routing)
 
 In short, route handlers are grouped under a specific URL reflecting their version.
 
