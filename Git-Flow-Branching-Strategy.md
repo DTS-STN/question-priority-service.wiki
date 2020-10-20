@@ -32,7 +32,7 @@ The Git Flow workflow uses a central repository as the communication hub for all
 
 ![](https://leanpub.com/site_images/git-flow/git-workflow-release-cycle-1historical.png)
 
-Instead of a single `master` branch, this workflow uses two branches to record the history of the project. The `master` branch stores the official release history, and the `develop` branch serves as an integration branch for features. It’s also convenient to tag all commits in the `master` branch with a version number.
+Instead of a single `main` branch, this workflow uses two branches to record the history of the project. The `main` branch stores the official release history, and the `develop` branch serves as an integration branch for features. It’s also convenient to tag all commits in the `main` branch with a version number.
 
 The rest of this workflow revolves around the distinction between these two branches.
 
@@ -40,13 +40,13 @@ The rest of this workflow revolves around the distinction between these two bran
 
 ![](https://leanpub.com/site_images/git-flow/git-workflow-release-cycle-2feature.png)
 
-Each new feature should reside in its own branch, which can be pushed to the central repository for backup/collaboration. But, instead of branching off of `master`, feature branches use develop as their parent branch. When a feature is complete, it gets merged back into `develop`. Features should never interact directly with `master`.
+Each new feature should reside in its own branch, which can be pushed to the central repository for backup/collaboration. But, instead of branching off of `main`, feature branches use develop as their parent branch. When a feature is complete, it gets merged back into `develop`. Features should never interact directly with `main`.
 
 Best Practices:
 
 *   May branch off: `develop`
 *   Must merge back into: `develop`
-*   Branch naming convention: anything except `master`, `develop`, `release-*`, or `hotfix-*`
+*   Branch naming convention: anything except `main`, `develop`, `release-*`, or `hotfix-*`
 
 ### Release Branches
 
@@ -56,14 +56,14 @@ Once `develop` has acquired enough features for a release (or a predetermined re
 
 Creating this branch starts the next release cycle, so no new features can be added after this point-only bug fixes, documentation generation, and other release-oriented tasks should go in this branch.
 
-Once it’s ready to ship, the release gets merged into `master` and tagged with a version number. In addition, it should be merged back into `develop`, which may have progressed since the release was initiated.
+Once it’s ready to ship, the release gets merged into `main` and tagged with a version number. In addition, it should be merged back into `develop`, which may have progressed since the release was initiated.
 
 Using a dedicated branch to prepare releases makes it possible for one team to polish the current release while another team continues working on features for the next release. It also creates well-defined phases of development (e.g., it’s easy to say, “this week we’re preparing for version 4.0” and to actually see it in the structure of the repository).
 
 Best Practices:
 
 *   May branch off: `develop`
-*   Must merge back into: `develop` and `master`
+*   Must merge back into: `develop` and `main`
 *   Tag: increment `major` or `minor` number
 *   Branch naming convention: `release-*` or `release/*`
 
@@ -71,14 +71,14 @@ Best Practices:
 
 ![](https://leanpub.com/site_images/git-flow/git-workflow-release-cycle-4maintenance.png)
 
-Maintenance or “hotfix” branches are used to quickly patch production releases. This is the only branch that should fork directly off of `master`. As soon as the fix is complete, it should be merged into both `master` and `develop` (or the current release branch), and `master` should be tagged with an updated version number.
+Maintenance or “hotfix” branches are used to quickly patch production releases. This is the only branch that should fork directly off of `main`. As soon as the fix is complete, it should be merged into both `main` and `develop` (or the current release branch), and `main` should be tagged with an updated version number.
 
-Having a dedicated line of development for bug fixes lets your team address issues without interrupting the rest of the workflow or waiting for the next release cycle. You can think of maintenance branches as ad hoc release branches that work directly with `master`.
+Having a dedicated line of development for bug fixes lets your team address issues without interrupting the rest of the workflow or waiting for the next release cycle. You can think of maintenance branches as ad hoc release branches that work directly with `main`.
 
 Best Practices:
 
-*   May branch off: `master`
-*   Must merge back into: `master` and `develop`
+*   May branch off: `main`
+*   Must merge back into: `main` and `develop`
 *   Tag: increment `patch` number
 *   Branch naming convention: `hotfix-*` or `hotfix/*`
 
@@ -90,14 +90,14 @@ The example below demonstrates how this workflow can be used to manage a single 
 
 ![](https://leanpub.com/site_images/git-flow/git-workflow-release-cycle-5createdev.png)
 
-The first step is to complement the default `master` with a `develop` branch. A simple way to do this is for one developer to create an empty `develop` branch locally and push it to the server:
+The first step is to complement the default `main` with a `develop` branch. A simple way to do this is for one developer to create an empty `develop` branch locally and push it to the server:
 
 ```
 git branch develop
 git push -u origin develop
 ```
 
-This branch will contain the complete history of the project, whereas `master` will contain an abridged version. Other developers should now clone the central repository and create a tracking branch for `develop`:
+This branch will contain the complete history of the project, whereas `main` will contain an abridged version. Other developers should now clone the central repository and create a tracking branch for `develop`:
 
 ```
 git clone ssh://user@host/path/to/repo.git
@@ -110,7 +110,7 @@ Everybody now has a local copy of the historical branches set up.
 
 ![](https://leanpub.com/site_images/git-flow/git-workflow-release-cycle-6maryjohnbeginnew.png)
 
-Our example starts with John and Mary working on separate features. They both need to create separate branches for their respective features. Instead of basing it on `master`, they should both base their feature branches on `develop`:
+Our example starts with John and Mary working on separate features. They both need to create separate branches for their respective features. Instead of basing it on `main`, they should both base their feature branches on `develop`:
 
 ```
 git checkout -b some-feature develop
@@ -145,7 +145,7 @@ git branch -d some-feature
 git push origin --delete some-feature
 ```
 
-The first command makes sure the `develop` branch is up to date before trying to merge in the feature. Note that features should never be merged directly into `master`.
+The first command makes sure the `develop` branch is up to date before trying to merge in the feature. Note that features should never be merged directly into `main`.
 
 ### Mary Begins To Prepare A Release
 
@@ -168,10 +168,10 @@ As soon as Mary creates this branch and pushes it to the central repository, the
 
 ![](https://leanpub.com/site_images/git-flow/git-workflow-release-cycle-9maryfinishes.png)
 
-Once the release is ready to ship, Mary merges it into `master` and `develop`, then deletes the `release` branch. It’s important to merge back into `develop` because critical updates may have been added to the `release` branch and they need to be accessible to new features. Again, if Mary’s organization stresses code review, this would be an ideal place for a pull request.
+Once the release is ready to ship, Mary merges it into `main` and `develop`, then deletes the `release` branch. It’s important to merge back into `develop` because critical updates may have been added to the `release` branch and they need to be accessible to new features. Again, if Mary’s organization stresses code review, this would be an ideal place for a pull request.
 
 ```
-git checkout master
+git checkout main
 git merge --no-ff release-0.1.0
 git push
 
@@ -185,28 +185,28 @@ git branch -d release-0.1.0
 git push origin --delete release-0.1.0
 ```
 
-Release branches act as a buffer between feature development (`develop`) and public releases (`master`). Whenever you merge something into `master`, you should tag the commit for easy reference:
+Release branches act as a buffer between feature development (`develop`) and public releases (`main`). Whenever you merge something into `main`, you should tag the commit for easy reference:
 
 ```
-git tag -a v0.1.0 master
+git tag -a v0.1.0 main
 git push --tags
 ```
 
-> **Pro Tip**: Git comes with several hooks, which are scripts that execute whenever a particular event occurs within a repository. It’s possible to configure a hook to automatically build a public release whenever you push the `master` branch to the central repository or push a tag.
+> **Pro Tip**: Git comes with several hooks, which are scripts that execute whenever a particular event occurs within a repository. It’s possible to configure a hook to automatically build a public release whenever you push the `main` branch to the central repository or push a tag.
 
 ### End-user Discovers A Bug
 
 ![](https://leanpub.com/site_images/git-flow/git-workflow-gitflow-enduserbug.png)
 
-After shipping the release, Mary goes back to developing features for the next release with John. That is, until an end-user opens a ticket complaining about a bug in the current release. To address the bug, Mary (or John) creates a maintenance branch off of `master`, fixes the issue with as many commits as necessary, then merges it directly back into `master`.
+After shipping the release, Mary goes back to developing features for the next release with John. That is, until an end-user opens a ticket complaining about a bug in the current release. To address the bug, Mary (or John) creates a maintenance branch off of `main`, fixes the issue with as many commits as necessary, then merges it directly back into `main`.
 
 ```
-git checkout -b hotfix-0.1.1 master
+git checkout -b hotfix-0.1.1 main
 
 # Optional: Bump version number, commit
 # Fix the bug, commit
 
-git checkout master
+git checkout main
 git merge --no-ff hotfix-0.1.1
 git push
 ```
@@ -221,10 +221,10 @@ git push
 git branch -d hotfix-0.1.1
 ```
 
-Just like in the `release` branch, Mary has merged into `master`, so she needs to tag the commit on the `master` branch. By incrementing the `patch` number, she indicates this is a non-breaking maintenance release:
+Just like in the `release` branch, Mary has merged into `main`, so she needs to tag the commit on the `main` branch. By incrementing the `patch` number, she indicates this is a non-breaking maintenance release:
 
 ```
-git tag -a v0.1.1 master
+git tag -a v0.1.1 main
 git push --tags
 ```
 
