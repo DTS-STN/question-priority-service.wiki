@@ -18,6 +18,8 @@
 
 <img src="https://leanpub.com/site_images/git-flow/git-flow-nvie.png" width="700"/>
 
+This document was created from the following resource under an [Attribution-NonCommercial 3.0 Unported (CC BY-NC 3.0)](https://creativecommons.org/licenses/by-nc/3.0/deed.en_US) license: https://leanpub.com/git-flow/read
+
 This Git Flow mashup is derived from Vincent Driessen’s [A Successful Git Branching Model](http://nvie.com/posts/a-successful-git-branching-model/) and Atlassian’s [Gitflow Workflow](https://www.atlassian.com/git/workflows#!workflow-gitflow).
 
 The pattern illustrated here uses `git` without the `git flow` module add-on; so just pure `git` commands.
